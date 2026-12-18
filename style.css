@@ -698,7 +698,7 @@ body {
 /* --- Сетка папок --- */
 .folders-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 28px;
   align-items: start;
   position: relative;
@@ -1169,28 +1169,240 @@ body {
 }
 
 /* Адаптивность для мобильных */
-@media (max-width: 720px) {
-  .stat-tooltip {
-    right: auto;
-    left: 0;
-  }
-  .stat-tooltip-arrow {
-    right: auto;
-    left: 28px;
+/* =========================================================================
+   АДАПТИВНОСТЬ ДЛЯ ПЛАНШЕТОВ И ТЕЛЕФОНОВ
+   ========================================================================= */
+
+/* Отключаем «залипающие» hover-эффекты на сенсорных экранах */
+@media (hover: none) {
+  .folder-card:hover,
+  .search-box:hover,
+  .bookmarks-pill:hover,
+  .link-row:hover {
+    transform: none;
   }
 }
 
+/* Планшеты и небольшие экраны (до 900px) */
+@media (max-width: 900px) {
+  .topbar-inner {
+    gap: 12px;
+  }
+
+  /* Поиск переносится на вторую строку на всю ширину */
+  .search-wrapper {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .hero-banner {
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .hero-icons-carousel {
+    max-width: 100%;
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* Телефоны (до 600px) */
 @media (max-width: 600px) {
+  .topbar-inner {
+    padding: 12px 14px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-crest {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-title {
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+  }
+
+  .brand-subtitle {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+  }
+
+  /* 16px отключает авто-зум на iOS при нажатии на поиск */
+  .search-box input {
+    font-size: 16px;
+    padding: 10px 12px;
+  }
+
+  /* Прячем подсказки клавиш ↑↓ Enter Esc — на телефоне они не нужны */
+  .dropdown-kbd {
+    display: none;
+  }
+
+  .dropdown-list {
+    max-height: 260px;
+  }
+
+  .bookmarks-pill {
+    padding: 7px 10px;
+    font-size: 0.8rem;
+  }
+
+  .container {
+    padding: 18px 14px 40px;
+  }
+
+  .hero-banner {
+    padding: 18px 16px;
+    margin-bottom: 18px;
+  }
+
+  .hero-content {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .hero-title-row {
+    gap: 12px;
+  }
+
+  .hero-title {
+    font-size: 1.3rem;
+  }
+
+  .hero-desc {
+    font-size: 0.86rem;
+  }
+
+  /* Плашки статистики на всю ширину */
+  .hero-stats {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .stat-pill-wrap {
+    flex: 1 1 auto;
+  }
+
+  .stat-pill {
+    justify-content: center;
+    padding: 8px 12px;
+    font-size: 0.78rem;
+  }
+
+  /* Левый тултип прижимаем к левому краю, правый — к правому */
+  .stat-tooltip {
+    width: min(290px, calc(100vw - 44px));
+    left: 0;
+    right: auto;
+  }
+
+  .stat-tooltip-arrow {
+    left: 24px;
+    right: auto;
+  }
+
+  .stat-pill-wrap:last-child .stat-tooltip {
+    left: auto;
+    right: 0;
+  }
+
+  .stat-pill-wrap:last-child .stat-tooltip-arrow {
+    left: auto;
+    right: 24px;
+  }
+
+  /* Вкладки фильтров — удобная горизонтальная прокрутка пальцем */
+  .filter-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    margin-bottom: 20px;
+  }
+
+  .filter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 8px 14px;
+    font-size: 0.82rem;
+  }
+
+  /* Карточки и ссылки */
   .folders-grid {
     grid-template-columns: 1fr;
+    gap: 22px;
   }
-  .topbar-inner {
-    padding: 12px 16px;
-  }
-  .hero-title {
-    font-size: 1.35rem;
-  }
-  .thanks-block {
+
+  .folder-header {
     padding: 16px;
+    gap: 12px;
+  }
+
+  .lang-shield {
+    width: 46px;
+    height: 46px;
+  }
+
+  .lang-shield svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .folder-name {
+    font-size: 1.15rem;
+  }
+
+  .folder-body {
+    padding: 14px 16px 16px;
+  }
+
+  .link-row {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .link-title {
+    font-size: 0.84rem;
+    white-space: normal; /* На узких экранах длинные названия переносятся, а не обрезаются */
+    line-height: 1.3;
+  }
+
+  .bookmark-btn {
+    padding: 6px; /* Увеличиваем область нажатия для пальца */
+  }
+
+  /* Футер */
+  .thanks-block {
+    margin-top: 36px;
+    padding: 16px 14px;
+    gap: 10px;
+  }
+
+  .thanks-ornament {
+    display: none;
+  }
+
+  .thanks-text {
+    font-size: 0.86rem;
+    text-align: center;
+  }
+}
+
+/* Очень узкие экраны (до 390px) */
+@media (max-width: 390px) {
+  /* В кнопке «Избранное» оставляем только иконку и счётчик, чтобы логотип не сжимался */
+  .bookmarks-pill span {
+    display: none;
   }
 }
