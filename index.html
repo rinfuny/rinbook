@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кодекс Аркана — Гримуар программиста</title>
+  
+  <!-- Шрифты как на макете + кириллический аналог для готических заголовков -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+SC:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Фоновый готический паттерн -->
+  <div class="gothic-bg" aria-hidden="true"></div>
+
+  <!-- Верхняя панель навигации -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-crest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
+            <path d="M9.5 9.5L7 12l2.5 2.5M14.5 9.5L17 12l-2.5 2.5M13 8.5l-2 7"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">КОДЕКС АРКАНА</span>
+          <span class="brand-subtitle">ГРИМУАР ПРОГРАММИСТА</span>
+        </div>
+      </div>
+
+      <!-- Поиск с выпадающей палитрой в стиле VS Code -->
+      <div class="search-wrapper" id="searchWrapper">
+        <div class="search-box">
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Поиск по гримуару: языки, учебники, конспекты..." 
+            autocomplete="off"
+            aria-expanded="false"
+            aria-controls="searchDropdown"
+          >
+          <button class="search-btn" id="searchBtn" aria-label="Поиск" title="Найти в гримуаре">
+            <!-- Стилизованная готическая лупа в тёмной палитре -->
+            <svg class="gothic-loupe" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2.2L13.3 4.3L12 5.3L10.7 4.3L12 2.2Z" fill="currentColor"/>
+              <path d="M2.2 12L4.3 10.7L5.3 12L4.3 13.3L2.2 12Z" fill="currentColor"/>
+              <path d="M21.8 12L19.7 10.7L18.7 12L19.7 13.3L21.8 12Z" fill="currentColor"/>
+              <circle cx="12" cy="12" r="7.2" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 1.8" opacity="0.7"/>
+              <path d="M10.4 9.5L11.2 10.9L12.6 11.7L11.2 12.5L10.4 13.9L9.6 12.5L8.2 11.7L9.6 10.9L10.4 9.5Z" fill="currentColor" opacity="0.65"/>
+              <path d="M16.9 16.9L19.6 19.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M16.3 20.1L20.1 16.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M18.8 18.8L24.5 24.5L25.4 25.4L22.9 24.9L18.1 20.1" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Выпадающий список вариантов (VS Code Quick Open style) -->
+        <div class="search-dropdown hidden" id="searchDropdown" role="listbox">
+          <div class="dropdown-header">
+            <span>Быстрый переход по гримуару</span>
+            <span class="dropdown-kbd">↑↓ выбор • Enter • Esc</span>
+          </div>
+          <div class="dropdown-list" id="dropdownList"></div>
+        </div>
+      </div>
+
+      <!-- Счётчик закладок -->
+      <button class="bookmarks-pill" id="showBookmarksBtn" title="Показать избранное">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>
+        </svg>
+        <span>Избранное</span>
+        <strong id="bookmarksCount">0</strong>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Главный баннер -->
+    <section class="hero-banner">
+      <div class="hero-content">
+        <div class="hero-title-row">
+          <h1 class="hero-title">КОДЕКС ВЫЧИСЛЕНИЙ</h1>
+          <!-- Вращающаяся карусель иконок языков программирования -->
+          <div class="hero-icons-carousel" id="heroIconsCarousel" aria-label="Языки программирования">
+            <div class="hero-icons-track" id="heroIconsTrack"></div>
+          </div>
+        </div>
+        <p class="hero-desc">
+          Собрание лучших учебников, авторских конспектов и официальной документации для изучения программирования.
+        </p>
+      </div>
+
+      <div class="hero-stats">
+        <!-- Плашка 11 папок с всплывающим описанием -->
+        <div class="stat-pill-wrap">
+          <div class="stat-pill" tabindex="0">
+            <span class="stat-icon">◈</span>
+            <span id="statFolders">0 папок</span>
+          </div>
+          <div class="stat-tooltip" role="tooltip">
+            <div class="stat-tooltip-arrow"></div>
+            <p>от веб-разработки (HTML/CSS, JS, TS, PHP) и баз данных (SQL) до системного кода (C, C++, Rust, Go) и универсальных инструментов (Python, Java).</p>
+          </div>
+        </div>
+
+        <!-- Плашка 60 источников с всплывающим описанием -->
+        <div class="stat-pill-wrap">
+          <div class="stat-pill" tabindex="0">
+            <span class="stat-icon">❖</span>
+            <span id="statLinks">0 источников</span>
+          </div>
+          <div class="stat-tooltip" role="tooltip">
+            <div class="stat-tooltip-arrow"></div>
+            <p>База ресурсов: учебники, конспекты-шпаргалки, стандарты и официальная документация по ЯП.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Вкладки-фильтры направлений -->
+    <nav class="filter-tabs" id="filterTabs">
+      <button class="tab-btn active" data-category="all">Все направления</button>
+      <button class="tab-btn" data-category="web">Веб-магия</button>
+      <button class="tab-btn" data-category="backend">Бэкенд и данные</button>
+      <button class="tab-btn" data-category="systems">Системный код</button>
+      <button class="tab-btn" data-category="bookmarks">Избранные тома</button>
+    </nav>
+
+    <!-- Сетка с папками (генерируется и плавно анимируется через script.js) -->
+    <section class="folders-grid" id="foldersGrid"></section>
+
+    <!-- Состояние, если ничего не найдено -->
+    <div class="empty-state hidden" id="emptyState">
+      <div class="empty-sigil">✦</div>
+      <h3>Архив пуст</h3>
+      <p>По вашему запросу или фильтру не найдено ни одного свитка.</p>
+    </div>
+
+    <!-- Отдельный нижний блок -->
+    <footer class="thanks-block">
+      <div class="thanks-ornament" aria-hidden="true">✦</div>
+      <p class="thanks-text">
+        Контакты для обсуждения качества улучшения проекта:
+        <a href="https://t.me/rinizm" target="_blank" rel="noopener noreferrer" class="thanks-link">
+          <svg class="tg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.93 4.66c.24-1.02-.38-1.42-1.06-1.17L2.68 10.5c-1.24.48-1.22 1.18-.21 1.49l4.66 1.45 10.82-6.82c.51-.34.97-.15.59.19l-8.76 7.91-.34 4.8c.49 0 .71-.23.98-.49l2.36-2.3 4.9 3.62c.9.5 1.55.24 1.78-.84l3.47-14.85z"/>
+          </svg>
+          @rinizm
+        </a>
+        <span class="thanks-platform">(Telegram)</span>
+      </p>
+      <div class="thanks-ornament" aria-hidden="true">✦</div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
